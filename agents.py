@@ -2,14 +2,24 @@ from langchain.agents import create_agent
 from langchain_mistralai import ChatMistralAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.rate_limiters import InMemoryRateLimiter
 # connect tools 
 from tools import web_search, scrape_url
 from dotenv import load_dotenv
 load_dotenv()
 
 #create llm - model setup
+rate_limiter = InMemoryRateLimiter(
+    requests_per_second=0.8,
+    check_every_n_seconds=0.1,
+    max_bucket_size=1
+)
 
-llm = ChatMistralAI(model="mistral-small-latest")
+llm = ChatMistralAI(
+    model="mistral-small-latest",
+    rate_limiter=rate_limiter,
+    max_retries=3
+)
 
 #create first agent
 def build_search_agent():
