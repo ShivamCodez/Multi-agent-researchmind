@@ -16,7 +16,7 @@ rate_limiter = InMemoryRateLimiter(
 )
 
 llm = ChatMistralAI(
-    model="mistral-small-latest",
+    model="ministral-8b-2512",
     rate_limiter=rate_limiter,
     max_retries=3
 )
